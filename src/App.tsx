@@ -7,7 +7,6 @@ import {
   Check,
   ChevronDown,
   Code2,
-  Flower2,
   Globe2,
   Grid2X2,
   Layers3,
@@ -178,7 +177,7 @@ function Header() {
           <a href="/#about" onClick={() => setMenuOpen(false)}>О площадке</a>
         </nav>
         <div className="header__actions">
-          <a className="header__contact" href="mailto:contact@trade-market.example">Связаться <ArrowUpRight size={15} /></a>
+          <Link to="/" className="header__contact">В каталог <ArrowUpRight size={15} /></Link>
           <button className="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Закрыть меню" : "Открыть меню"}>
             {menuOpen ? <X size={21} /> : <Menu size={21} />}
           </button>
@@ -424,7 +423,7 @@ function Footer() {
       <div className="container footer__top">
         <Link to="/" className="brand brand--footer"><span className="brand__mark"><Grid2X2 size={18} /></span><span className="brand__text">trade<span>.</span>market</span></Link>
         <p>Готовые цифровые продукты<br />для новых возможностей.</p>
-        <a href="mailto:contact@trade-market.example" className="footer__mail">Связаться с нами <ArrowUpRight size={16} /></a>
+        <Link to="/" className="footer__mail">Смотреть каталог <ArrowUpRight size={16} /></Link>
       </div>
       <div className="container footer__bottom"><span>© {new Date().getFullYear()} Trade Market</span><span>Цифровые решения для вашего бизнеса</span><a href="#top" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>Наверх ↑</a></div>
     </footer>
