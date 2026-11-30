@@ -381,3 +381,71 @@ button { color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+
+
+/* Reference fidelity pass: natural scale, real mockup artwork and cleaner card balance */
+@media (min-width: 901px) {
+  .hero { min-height: 294px; }
+  .hero__inner {
+    min-height: 294px;
+    grid-template-columns: .82fr 1.18fr;
+    gap: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+  .hero__copy { max-width: 490px; }
+  .hero__showcase {
+    height: 294px;
+    min-height: 294px;
+    width: 100%;
+    display: block;
+    overflow: hidden;
+    perspective: none;
+  }
+  .hero-showcase-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+  }
+}
+.hero__showcase { overflow: hidden; }
+.hero-showcase-image { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; }
+.product-card__visual { height: 160px; }
+.product-card__copy { width: 55%; padding: 13px 0 10px 14px; }
+.product-card__copy p { max-width: 190px; margin-top: 6px; font-size: 10px; line-height: 1.4; }
+.product-card__title-row b { font-size: 18px; }
+.product-card__price strong { font-size: 11px; }
+.product-card__price span { font-size: 9px; }
+.product-card__art {
+  width: 53%;
+  height: 100%;
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  top: 0;
+  display: block;
+  pointer-events: none;
+  background-image: url("/trade_market/media/products-strip.webp");
+  background-repeat: no-repeat;
+  background-size: 300% 100%;
+  background-position: 0% center;
+}
+.product-card__art--rolli { background-position: 0% center; }
+.product-card__art--bloom { background-position: 50% center; }
+.product-card__art--sites { background-position: 100% center; }
+.product-card__copy { position: relative; z-index: 3; }
+.product-card__visual:before { z-index: 1; }
+@media (max-width: 900px) {
+  .hero__showcase { height: 260px; min-height: 260px; }
+  .hero-showcase-image { width: 100%; height: 100%; object-fit: contain; }
+  .product-card__visual { height: 170px; }
+}
+@media (max-width: 620px) {
+  .hero__showcase { height: 230px; min-height: 230px; }
+  .product-card__visual { height: 172px; }
+  .product-card__copy { width: 57%; padding-left: 12px; }
+  .product-card__art { width: 52%; }
+}
