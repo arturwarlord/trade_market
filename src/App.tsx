@@ -165,7 +165,7 @@ function ProductArtwork({ cover, compact = false }: { cover: Product["cover"]; c
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   return (
-    <header className="header">
+    <header className="header" data-build="2026-11-30-02">
       <div className="header__inner">
         <Link to="/" className="brand" onClick={() => setMenuOpen(false)} aria-label="Trade Market — главная">
           <span className="brand__mark"><Grid2X2 size={19} strokeWidth={2.4} /></span>
