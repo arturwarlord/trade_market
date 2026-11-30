@@ -173,8 +173,8 @@ function Header() {
         </Link>
         <nav className={`nav ${menuOpen ? "nav--open" : ""}`}>
           <Link to="/" onClick={() => setMenuOpen(false)}>Каталог</Link>
-          <a href="/#how-it-works" onClick={() => setMenuOpen(false)}>Как это работает</a>
-          <a href="/#about" onClick={() => setMenuOpen(false)}>О площадке</a>
+          <Link to="/#how-it-works" onClick={() => setMenuOpen(false)}>Как это работает</Link>
+          <Link to="/#about" onClick={() => setMenuOpen(false)}>О площадке</Link>
         </nav>
         <div className="header__actions">
           <Link to="/" className="header__contact">В каталог <ArrowUpRight size={15} /></Link>
@@ -235,8 +235,8 @@ function HomePage() {
             <h1>Ваш следующий<br />проект начинается <em>здесь.</em></h1>
             <p className="hero__description">Готовые приложения, сайты и цифровые продукты для бизнеса. Выберите решение, изучите возможности и запустите свою идею быстрее.</p>
             <div className="hero__actions">
-              <a className="button button--primary" href="#catalog">Смотреть каталог <ArrowRight size={17} /></a>
-              <a className="hero__secondary" href="#how-it-works">Как это работает <ArrowUpRight size={16} /></a>
+              <Link className="button button--primary" to="/#catalog">Смотреть каталог <ArrowRight size={17} /></Link>
+              <Link className="hero__secondary" to="/#how-it-works">Как это работает <ArrowUpRight size={16} /></Link>
             </div>
             <div className="hero__trust">
               <span><ShieldCheck size={16} /> Передача исходных материалов</span>
@@ -425,7 +425,7 @@ function Footer() {
         <p>Готовые цифровые продукты<br />для новых возможностей.</p>
         <Link to="/" className="footer__mail">Смотреть каталог <ArrowUpRight size={16} /></Link>
       </div>
-      <div className="container footer__bottom"><span>© {new Date().getFullYear()} Trade Market</span><span>Цифровые решения для вашего бизнеса</span><a href="#top" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>Наверх ↑</a></div>
+      <div className="container footer__bottom"><span>© {new Date().getFullYear()} Trade Market</span><span>Цифровые решения для вашего бизнеса</span><button className="footer__to-top" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>Наверх ↑</button></div>
     </footer>
   );
 }
