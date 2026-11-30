@@ -4,21 +4,30 @@ import {
   ArrowRight,
   ArrowUpRight,
   BadgeCheck,
+  BriefcaseBusiness,
   Check,
   ChevronDown,
   Code2,
+  Copy,
+  Flower2,
   Globe2,
   Grid2X2,
+  Headphones,
   Layers3,
   LayoutTemplate,
   Menu,
+  MessageCircle,
+  Monitor,
+  PackageCheck,
   Search,
   ShieldCheck,
+  ShoppingBag,
   Smartphone,
   Sparkles,
+  Store,
+  Truck,
   X,
-  Copy,
-  PackageCheck,
+  Zap,
 } from "lucide-react";
 import { HashRouter, Link, Route, Routes, useNavigate, useParams } from "react-router-dom";
 
@@ -106,14 +115,18 @@ const products: Product[] = [
 
 const categories = [
   { key: "all", label: "Все продукты", icon: Grid2X2 },
-  { key: "apps", label: "Приложения", icon: Smartphone },
-  { key: "websites", label: "Сайты под ключ", icon: Globe2 },
-  { key: "services", label: "Сервисы", icon: Layers3 },
+  { key: "apps", label: "Мобильные приложения", icon: Smartphone },
+  { key: "websites", label: "Готовые сайты", icon: Monitor },
+  { key: "delivery", label: "Доставка и сервисы", icon: Truck },
+  { key: "shops", label: "Интернет-магазины", icon: Store },
+  { key: "business", label: "Бизнес-решения", icon: BriefcaseBusiness },
+  { key: "marketplaces", label: "Маркетплейсы", icon: Layers3 },
+  { key: "custom", label: "Под заказ", icon: Code2 },
 ];
 
 function ProductArtwork({ cover, compact = false }: { cover: Product["cover"]; compact?: boolean }) {
   return (
-    <div className={`artwork artwork--${cover} ${compact ? "artwork--compact" : ""}`}>
+    <div className={"artwork artwork--" + cover + (compact ? " artwork--compact" : "")}>
       {cover === "rolli" && (
         <>
           <div className="art-orbit art-orbit--one" />
@@ -162,24 +175,42 @@ function ProductArtwork({ cover, compact = false }: { cover: Product["cover"]; c
   );
 }
 
-function Header() {
+function Header({ search, setSearch }: { search: string; setSearch: (value: string) => void }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const navigate = useNavigate();
+
   return (
-    <header className="header" data-build="2026-11-30-02">
+    <header className="header">
       <div className="header__inner">
         <Link to="/" className="brand" onClick={() => setMenuOpen(false)} aria-label="Trade Market — главная">
-          <span className="brand__mark"><Grid2X2 size={19} strokeWidth={2.4} /></span>
-          <span className="brand__text">trade<span>.</span>market</span>
+          <span className="brand__mark"><ShoppingBag size={23} strokeWidth={1.8} /></span>
+          <span className="brand__lockup">
+            <span className="brand__text">Trade <span>Market</span></span>
+            <small>Маркетплейс готовых решений</small>
+          </span>
         </Link>
-        <nav className={`nav ${menuOpen ? "nav--open" : ""}`}>
-          <Link to="/" onClick={() => setMenuOpen(false)}>Каталог</Link>
+        <nav className={"nav " + (menuOpen ? "nav--open" : "")}>
+          <Link className="nav__active" to="/" onClick={() => setMenuOpen(false)}>Главная</Link>
+          <Link to="/#catalog" onClick={() => setMenuOpen(false)}>Каталог</Link>
+          <Link to="/#categories" onClick={() => setMenuOpen(false)}>Категории <ChevronDown size={13} /></Link>
           <Link to="/#how-it-works" onClick={() => setMenuOpen(false)}>Как это работает</Link>
-          <Link to="/#about" onClick={() => setMenuOpen(false)}>О площадке</Link>
+          <Link to="/#about" onClick={() => setMenuOpen(false)}>Поддержка</Link>
         </nav>
-        <div className="header__actions">
-          <Link to="/" className="header__contact">В каталог <ArrowUpRight size={15} /></Link>
+        <div className="header__tools">
+          <label className="header-search">
+            <Search size={16} />
+            <input
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+              onFocus={() => navigate("/#catalog")}
+              placeholder="Поиск продуктов..."
+              aria-label="Поиск продуктов"
+            />
+            {search && <button type="button" onClick={() => setSearch("")} aria-label="Очистить поиск"><X size={14} /></button>}
+          </label>
+          <Link className="header-icon" to="/#catalog" aria-label="Каталог"><Grid2X2 size={18} /></Link>
           <button className="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Закрыть меню" : "Открыть меню"}>
-            {menuOpen ? <X size={21} /> : <Menu size={21} />}
+            {menuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
       </div>
@@ -187,35 +218,74 @@ function Header() {
   );
 }
 
-function ProductCard({ product, index }: { product: Product; index: number }) {
+function HeroDevice({ variant }: { variant: "flower" | "food" | "site" }) {
+  const content = {
+    flower: { name: "Bloomly", caption: "Доставка цветов", icon: "✿", art: "💐" },
+    food: { name: "RoliGo", caption: "Доставка еды и продуктов", icon: "♧", art: "🍣" },
+    site: { name: "SiteCraft", caption: "Сайт под ключ", icon: "▱", art: "⌘" },
+  }[variant];
+
   return (
-    <article className="product-card" style={{ animationDelay: `${index * 70}ms` }}>
-      <Link to={`/product/${product.id}`} className="product-card__visual" aria-label={`Подробнее о продукте ${product.name}`}>
-        <ProductArtwork cover={product.cover} compact />
-        <span className="product-card__badge">{product.label}</span>
-        <span className="product-card__open"><ArrowUpRight size={18} /></span>
-      </Link>
-      <div className="product-card__body">
-        <div className="product-card__meta"><span>{product.category}</span><span className="product-card__dot" /></div>
-        <Link to={`/product/${product.id}`} className="product-card__title">{product.name}</Link>
-        <p className="product-card__subtitle">{product.subtitle}</p>
-        <div className="product-card__bottom">
-          <div className="tag-row">{product.tags.slice(0, 2).map((tag) => <span key={tag}>{tag}</span>)}</div>
-          <Link to={`/product/${product.id}`} className="text-link">Открыть <ArrowRight size={14} /></Link>
+    <div className={"hero-device hero-device--" + variant}>
+      <div className="hero-device__frame">
+        <div className="hero-device__notch" />
+        <div className="hero-device__screen">
+          <div className="hero-device__top"><span>{content.name}</span><span>•••</span></div>
+          <div className="hero-device__icon">{content.icon}</div>
+          <div className="hero-device__caption">{content.caption}</div>
+          <div className="hero-device__art">{content.art}</div>
+          <div className="hero-device__dots"><i /><i /><i /></div>
         </div>
       </div>
+    </div>
+  );
+}
+
+function ProductCard({ product, index }: { product: Product; index: number }) {
+  const tags = product.id === "rolligo"
+    ? ["Android", "iOS"]
+    : product.id === "bloomly"
+      ? ["Android", "iOS"]
+      : ["Веб-сайт", "Адаптивный"];
+
+  return (
+    <article className={"product-card product-card--" + product.cover} style={{ animationDelay: (index * 70) + "ms" }}>
+      <Link to={"/product/" + product.id} className="product-card__visual" aria-label={"Подробнее о продукте " + product.name}>
+        <div className="product-card__copy">
+          <div className="product-card__title-row">
+            <span className="product-card__icon">
+              {product.cover === "rolli" ? <Truck size={18} /> : product.cover === "bloom" ? <Flower2 size={18} /> : <Layers3 size={18} />}
+            </span>
+            <b>{product.name}</b>
+          </div>
+          <p>{product.subtitle}</p>
+          <div className="product-card__tags">
+            {tags.map((tag) => <span key={tag}>{tag}</span>)}
+          </div>
+          <div className="product-card__price">
+            <strong>{product.price}</strong>
+            <span>Подробнее <ArrowUpRight size={13} /></span>
+          </div>
+        </div>
+        <div className="product-card__art">
+          <ProductArtwork cover={product.cover} compact />
+        </div>
+      </Link>
     </article>
   );
 }
 
-function HomePage() {
+function HomePage({ search, setSearch }: { search: string; setSearch: (value: string) => void }) {
   const [activeCategory, setActiveCategory] = useState("all");
-  const [search, setSearch] = useState("");
   const [sort, setSort] = useState("featured");
 
   const visibleProducts = useMemo(() => {
     let result = products.filter((product) => {
-      const categoryMatch = activeCategory === "all" || product.categoryKey === activeCategory;
+      let categoryMatch = activeCategory === "all";
+      if (activeCategory === "apps") categoryMatch = product.categoryKey === "apps";
+      if (activeCategory === "websites") categoryMatch = product.categoryKey === "websites";
+      if (activeCategory === "delivery") categoryMatch = product.id === "rolligo" || product.id === "bloomly";
+      if (activeCategory === "business") categoryMatch = true;
       const query = search.trim().toLowerCase();
       const searchMatch = !query || [product.name, product.subtitle, product.category, product.description, ...product.tags].join(" ").toLowerCase().includes(query);
       return categoryMatch && searchMatch;
@@ -227,90 +297,90 @@ function HomePage() {
   return (
     <>
       <section className="hero">
-        <div className="hero__glow hero__glow--one" />
-        <div className="hero__glow hero__glow--two" />
+        <div className="hero__ambient hero__ambient--one" />
+        <div className="hero__ambient hero__ambient--two" />
         <div className="container hero__inner">
           <div className="hero__copy">
-            <div className="eyebrow"><span className="eyebrow__line" /> МАРКЕТПЛЕЙС ГОТОВЫХ РЕШЕНИЙ</div>
-            <h1>Ваш следующий<br />проект начинается <em>здесь.</em></h1>
-            <p className="hero__description">Готовые приложения, сайты и цифровые продукты для бизнеса. Выберите решение, изучите возможности и запустите свою идею быстрее.</p>
+            <div className="hero__kicker"><Zap size={14} fill="currentColor" /> Готовые решения для бизнеса</div>
+            <h1>Приложения и сайты<br /><span>под ключ</span></h1>
+            <p className="hero__description">Покупайте готовые цифровые продукты: мобильные приложения, сайты, сервисы и проекты для быстрого запуска бизнеса.</p>
             <div className="hero__actions">
-              <Link className="button button--primary" to="/#catalog">Смотреть каталог <ArrowRight size={17} /></Link>
-              <Link className="hero__secondary" to="/#how-it-works">Как это работает <ArrowUpRight size={16} /></Link>
-            </div>
-            <div className="hero__trust">
-              <span><ShieldCheck size={16} /> Передача исходных материалов</span>
-              <span><BadgeCheck size={16} /> Решения под ваш бренд</span>
+              <Link className="button button--primary" to="/#catalog"><ShoppingBag size={16} /> Перейти в каталог</Link>
+              <Link className="button button--secondary" to="/#how-it-works"><span className="play-mark">▶</span> Как это работает</Link>
             </div>
           </div>
-          <div className="hero__showcase">
-            <div className="showcase-ring showcase-ring--outer" />
-            <div className="showcase-ring showcase-ring--inner" />
-            <div className="showcase-card showcase-card--main">
-              <div className="showcase-card__top"><span>ПОДБОРКА НЕДЕЛИ</span><Sparkles size={15} /></div>
-              <div className="showcase-card__stack">
-                <div className="stack-item stack-item--roll"><span className="stack-item__icon">🍣</span><div><b>RolliGo</b><small>Доставка еды</small></div><ArrowUpRight size={15} /></div>
-                <div className="stack-item stack-item--bloom"><span className="stack-item__icon">💐</span><div><b>Bloomly</b><small>Цветочный магазин</small></div><ArrowUpRight size={15} /></div>
-                <div className="stack-item stack-item--site"><span className="stack-item__icon">✳</span><div><b>SiteCraft</b><small>Сайт для бизнеса</small></div><ArrowUpRight size={15} /></div>
-              </div>
-              <div className="showcase-card__foot"><span>Выберите идею</span><span className="showcase-dots"><i /><i /><i /></span></div>
-            </div>
-            <div className="floating-note floating-note--top"><span className="floating-note__icon"><PackageCheck size={17} /></span><div><b>Готово к адаптации</b><small>Под ваш бизнес</small></div></div>
-            <div className="floating-note floating-note--bottom"><span className="floating-note__icon floating-note__icon--blue"><Layers3 size={17} /></span><div><b>Цифровые продукты</b><small>В одном месте</small></div></div>
+          <div className="hero__showcase" aria-label="Примеры готовых цифровых продуктов">
+            <div className="hero__light hero__light--left" />
+            <div className="hero__light hero__light--right" />
+            <HeroDevice variant="flower" />
+            <HeroDevice variant="food" />
+            <HeroDevice variant="site" />
           </div>
-        </div>
-        <div className="hero__bottom container">
-          <span>ПРОДУКТЫ ДЛЯ ВАШЕГО БИЗНЕСА</span>
-          <div className="hero__categories"><span><Smartphone size={14} /> Приложения</span><span><Globe2 size={14} /> Сайты</span><span><Code2 size={14} /> Цифровые решения</span></div>
         </div>
       </section>
 
-      <main>
-        <section className="catalog-section container" id="catalog">
-          <div className="section-heading">
-            <div>
-              <div className="eyebrow"><span className="eyebrow__line" /> КАТАЛОГ</div>
-              <h2>Найдите своё <em>решение.</em></h2>
-              <p>Выбирайте готовый продукт и адаптируйте его под свои задачи.</p>
-            </div>
-            <div className="catalog-count"><b>{visibleProducts.length.toString().padStart(2, "0")}</b><span>продукта<br />в подборке</span></div>
+      <main className="main-content">
+        <section className="category-section container" id="categories">
+          <div className="section-topline">
+            <h2>Категории продуктов</h2>
+            <Link to="/#catalog" className="section-link">Все категории <ArrowRight size={14} /></Link>
           </div>
+          <div className="category-grid">
+            {categories.map(({ key, label, icon: Icon }) => (
+              <button
+                key={key}
+                className={"category-card " + (activeCategory === key ? "category-card--active" : "")}
+                onClick={() => { setActiveCategory(key); document.getElementById("catalog")?.scrollIntoView({ behavior: "smooth" }); }}
+                aria-pressed={activeCategory === key}
+              >
+                <Icon size={23} strokeWidth={1.8} />
+                <span>{label}</span>
+              </button>
+            ))}
+          </div>
+        </section>
 
-          <div className="catalog-toolbar">
-            <div className="category-tabs" role="tablist" aria-label="Категории товаров">
-              {categories.map(({ key, label, icon: Icon }) => (
-                <button key={key} className={`category-tab ${activeCategory === key ? "category-tab--active" : ""}`} onClick={() => setActiveCategory(key)} role="tab" aria-selected={activeCategory === key}>
-                  <Icon size={16} /> {label}
-                </button>
-              ))}
+        <section className="products-section container" id="catalog">
+          <div className="section-topline section-topline--products">
+            <div>
+              <h2>Популярные решения</h2>
+              {search && <p className="filter-caption">Результаты поиска: «{search}»</p>}
             </div>
-            <div className="catalog-tools">
-              <label className="search-box">
-                <Search size={16} />
-                <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Поиск продуктов..." aria-label="Поиск продуктов" />
-                {search && <button onClick={() => setSearch("")} aria-label="Очистить поиск"><X size={14} /></button>}
-              </label>
-              <label className="sort-select"><span>Сортировка</span><select value={sort} onChange={(event) => setSort(event.target.value)} aria-label="Сортировка"><option value="featured">По подборке</option><option value="name">По названию</option></select><ChevronDown size={14} /></label>
+            <div className="products-heading-tools">
+              <label className="sort-select"><span>Сортировать:</span><select value={sort} onChange={(event) => setSort(event.target.value)} aria-label="Сортировка"><option value="featured">Популярные</option><option value="name">По названию</option></select><ChevronDown size={13} /></label>
+              <Link to="/#catalog" className="section-link">Смотреть все <ArrowRight size={14} /></Link>
             </div>
           </div>
 
           {visibleProducts.length > 0 ? (
             <div className="product-grid">{visibleProducts.map((product, index) => <ProductCard key={product.id} product={product} index={index} />)}</div>
           ) : (
-            <div className="empty-state"><Search size={25} /><b>Ничего не найдено</b><p>Попробуйте изменить запрос или выбрать другую категорию.</p><button className="button button--light" onClick={() => { setSearch(""); setActiveCategory("all"); }}>Сбросить фильтры</button></div>
+            <div className="empty-state">
+              <Search size={25} />
+              <b>{search ? "Ничего не найдено" : "В этой категории пока нет продуктов"}</b>
+              <p>{search ? "Попробуйте изменить поисковый запрос." : "Скоро здесь появятся новые готовые решения."}</p>
+              <button className="button button--secondary" onClick={() => { setSearch(""); setActiveCategory("all"); }}>Показать все продукты</button>
+            </div>
           )}
+        </section>
+
+        <section className="benefits-section container" aria-label="Преимущества Trade Market">
+          <div className="benefit-item"><RocketIcon /><div><b>Быстрый запуск</b><span>Готовая основа для проекта</span></div></div>
+          <div className="benefit-item"><Code2 size={28} /><div><b>Исходный код</b><span>Передача исходных материалов</span></div></div>
+          <div className="benefit-item"><Layers3 size={29} /><div><b>Лёгкая адаптация</b><span>Под ваш бренд и задачи</span></div></div>
+          <div className="benefit-item"><Headphones size={29} /><div><b>Помощь с запуском</b><span>Информация на всех этапах</span></div></div>
         </section>
 
         <section className="how-section" id="how-it-works">
           <div className="container">
             <div className="section-heading section-heading--center">
-              <div className="eyebrow"><span className="eyebrow__line" /> ПРОСТОЙ ПРОЦЕСС</div>
+              <div className="section-kicker">ПРОСТОЙ ПРОЦЕСС</div>
               <h2>От выбора до <em>запуска.</em></h2>
               <p>Понятный путь к готовому цифровому продукту.</p>
             </div>
             <div className="steps-grid">
               <div className="step-card"><span className="step-card__number">01</span><div className="step-card__icon"><Search size={21} /></div><h3>Выберите продукт</h3><p>Изучите каталог, описание, возможности и визуальные материалы.</p></div>
-              <div className="step-card"><span className="step-card__number">02</span><div className="step-card__icon"><MessageIcon /></div><h3>Обсудите детали</h3><p>Согласуйте комплектацию, адаптацию под бренд и условия передачи.</p></div>
+              <div className="step-card"><span className="step-card__number">02</span><div className="step-card__icon"><MessageCircle size={21} /></div><h3>Обсудите детали</h3><p>Согласуйте комплектацию, адаптацию под бренд и условия передачи.</p></div>
               <div className="step-card"><span className="step-card__number">03</span><div className="step-card__icon"><PackageCheck size={21} /></div><h3>Получите решение</h3><p>Получите готовые материалы и информацию для дальнейшего запуска.</p></div>
             </div>
           </div>
@@ -318,7 +388,7 @@ function HomePage() {
 
         <section className="about-strip container" id="about">
           <div className="about-strip__icon"><Sparkles size={22} /></div>
-          <div><div className="eyebrow">TRADE MARKET</div><h2>Меньше времени на разработку.<br /><em>Больше — на развитие бизнеса.</em></h2></div>
+          <div><div className="section-kicker">TRADE MARKET</div><h2>Меньше времени на разработку.<br /><em>Больше — на развитие бизнеса.</em></h2></div>
           <p>Мы собираем готовые цифровые продукты, которые можно изучить, выбрать и адаптировать под свою задачу.</p>
         </section>
       </main>
@@ -327,8 +397,8 @@ function HomePage() {
   );
 }
 
-function MessageIcon() {
-  return <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z" /></svg>;
+function RocketIcon() {
+  return <svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M15.5 3.5c4.5-.5 7.5-.5 9 .5 1 1.5 1 4.5.5 9l-8.5 8.5-9-9z" /><path d="M7.5 12.5 3 14l-1 7 7-1 1.5-4.5M15 8.5h.01M4 24l5-5" /><circle cx="17.5" cy="9.5" r="2" /></svg>;
 }
 
 function ProductPage() {
@@ -342,13 +412,13 @@ function ProductPage() {
   }
 
   const copyRequest = async () => {
-    const text = `Здравствуйте! Меня заинтересовал продукт ${product.name} (${product.subtitle}). Расскажите, пожалуйста, о стоимости, комплектации и условиях передачи.`;
+    const requestText = "Здравствуйте! Меня заинтересовал продукт " + product.name + " (" + product.subtitle + "). Расскажите, пожалуйста, о стоимости, комплектации и условиях передачи.";
     try {
-      await navigator.clipboard.writeText(text);
+      await navigator.clipboard.writeText(requestText);
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2200);
     } catch {
-      window.prompt("Скопируйте текст запроса:", text);
+      window.prompt("Скопируйте текст запроса:", requestText);
     }
   };
 
@@ -369,14 +439,14 @@ function ProductPage() {
         <div className="detail-top">
           <div className="detail-copy">
             <div className="breadcrumb"><Link to="/">Каталог</Link><span>/</span><span>{product.category}</span></div>
-            <div className="eyebrow"><span className="eyebrow__line" /> {product.category.toUpperCase()}</div>
+            <div className="detail-kicker">{product.category.toUpperCase()}</div>
             <h1>{product.name}<span className="title-period">.</span></h1>
             <p className="detail-subtitle">{product.subtitle}</p>
             <div className="detail-tags">{product.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
             <div className="detail-price"><small>УСЛОВИЯ ПРИОБРЕТЕНИЯ</small><b>{product.price}</b><span>Финальная стоимость зависит от комплектации и необходимых доработок.</span></div>
             <div className="detail-actions">
               <button className="button button--primary" onClick={copyRequest}>{copied ? <Check size={17} /> : <Copy size={17} />}{copied ? "Скопировано" : "Скопировать запрос"}</button>
-              <button className="button button--outline" onClick={copyLink}><ArrowUpRight size={17} /> Поделиться</button>
+              <button className="button button--secondary" onClick={copyLink}><ArrowUpRight size={17} /> Поделиться</button>
             </div>
           </div>
           <div className="detail-art"><ProductArtwork cover={product.cover} /></div>
@@ -385,17 +455,17 @@ function ProductPage() {
         <div className="detail-content">
           <section className="detail-main">
             <div className="detail-section">
-              <div className="eyebrow"><span className="eyebrow__line" /> О ПРОДУКТЕ</div>
+              <div className="detail-kicker">О ПРОДУКТЕ</div>
               <h2>Готовая основа<br /><em>для вашей идеи.</em></h2>
               <p className="detail-description">{product.description}</p>
             </div>
             <div className="detail-section">
-              <div className="eyebrow"><span className="eyebrow__line" /> ВОЗМОЖНОСТИ</div>
+              <div className="detail-kicker">ВОЗМОЖНОСТИ</div>
               <h2>Что умеет <em>продукт.</em></h2>
               <div className="feature-list">{product.features.map((feature) => <div className="feature-item" key={feature}><span><Check size={15} /></span>{feature}</div>)}</div>
             </div>
             <div className="detail-section">
-              <div className="eyebrow"><span className="eyebrow__line" /> ДЛЯ КОГО</div>
+              <div className="detail-kicker">ДЛЯ КОГО</div>
               <p className="detail-description">{product.idealFor}.</p>
             </div>
           </section>
@@ -409,7 +479,7 @@ function ProductPage() {
             <div className="aside-help"><div className="aside-help__icon"><Sparkles size={17} /></div><b>Нужна адаптация?</b><p>Обсудите фирменный стиль, дополнительные функции и подготовку продукта к запуску.</p><button onClick={copyRequest}>Подготовить запрос <ArrowUpRight size={14} /></button></div>
           </aside>
         </div>
-        <div className="detail-more"><div><div className="eyebrow">ЕЩЁ В КАТАЛОГЕ</div><h2>Посмотрите другие <em>решения.</em></h2></div><Link to="/" className="text-link">Весь каталог <ArrowRight size={15} /></Link></div>
+        <div className="detail-more"><div><div className="detail-kicker">ЕЩЁ В КАТАЛОГЕ</div><h2>Посмотрите другие <em>решения.</em></h2></div><Link to="/" className="section-link">Весь каталог <ArrowRight size={15} /></Link></div>
         <div className="product-grid product-grid--related">{products.filter((item) => item.id !== product.id).slice(0, 2).map((item, index) => <ProductCard key={item.id} product={item} index={index} />)}</div>
       </main>
       <Footer />
@@ -421,17 +491,31 @@ function Footer() {
   return (
     <footer className="footer">
       <div className="container footer__top">
-        <Link to="/" className="brand brand--footer"><span className="brand__mark"><Grid2X2 size={18} /></span><span className="brand__text">trade<span>.</span>market</span></Link>
+        <Link to="/" className="brand brand--footer"><span className="brand__mark"><ShoppingBag size={21} /></span><span className="brand__lockup"><span className="brand__text">Trade <span>Market</span></span><small>Маркетплейс готовых решений</small></span></Link>
         <p>Готовые цифровые продукты<br />для новых возможностей.</p>
-        <Link to="/" className="footer__mail">Смотреть каталог <ArrowUpRight size={16} /></Link>
+        <Link to="/#catalog" className="footer__mail">Смотреть каталог <ArrowUpRight size={16} /></Link>
       </div>
       <div className="container footer__bottom"><span>© {new Date().getFullYear()} Trade Market</span><span>Цифровые решения для вашего бизнеса</span><button className="footer__to-top" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>Наверх ↑</button></div>
     </footer>
   );
 }
 
+function AppShell() {
+  const [search, setSearch] = useState("");
+  return (
+    <>
+      <Header search={search} setSearch={setSearch} />
+      <Routes>
+        <Route path="/" element={<HomePage search={search} setSearch={setSearch} />} />
+        <Route path="/product/:id" element={<ProductPage />} />
+        <Route path="*" element={<HomePage search={search} setSearch={setSearch} />} />
+      </Routes>
+    </>
+  );
+}
+
 function App() {
-  return <HashRouter><Header /><Routes><Route path="/" element={<HomePage />} /><Route path="/product/:id" element={<ProductPage />} /><Route path="*" element={<HomePage />} /></Routes></HashRouter>;
+  return <HashRouter><AppShell /></HashRouter>;
 }
 
 export default App;
