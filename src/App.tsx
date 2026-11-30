@@ -3,14 +3,12 @@ import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
-  BadgeCheck,
   BriefcaseBusiness,
   Check,
   ChevronDown,
   Code2,
   Copy,
   Flower2,
-  Globe2,
   Grid2X2,
   Headphones,
   Layers3,
@@ -221,7 +219,7 @@ function Header({ search, setSearch }: { search: string; setSearch: (value: stri
 function HeroDevice({ variant }: { variant: "flower" | "food" | "site" }) {
   const content = {
     flower: { name: "Bloomly", caption: "Доставка цветов", icon: "✿", art: "💐" },
-    food: { name: "RoliGo", caption: "Доставка еды и продуктов", icon: "♧", art: "🍣" },
+    food: { name: "RolliGo", caption: "Доставка еды и продуктов", icon: "♧", art: "🍣" },
     site: { name: "SiteCraft", caption: "Сайт под ключ", icon: "▱", art: "⌘" },
   }[variant];
 
