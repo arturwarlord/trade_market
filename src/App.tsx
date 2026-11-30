@@ -216,29 +216,6 @@ function Header({ search, setSearch }: { search: string; setSearch: (value: stri
   );
 }
 
-function HeroDevice({ variant }: { variant: "flower" | "food" | "site" }) {
-  const content = {
-    flower: { name: "Bloomly", caption: "Доставка цветов", icon: "✿", art: "💐" },
-    food: { name: "RolliGo", caption: "Доставка еды и продуктов", icon: "♧", art: "🍣" },
-    site: { name: "SiteCraft", caption: "Сайт под ключ", icon: "▱", art: "⌘" },
-  }[variant];
-
-  return (
-    <div className={"hero-device hero-device--" + variant}>
-      <div className="hero-device__frame">
-        <div className="hero-device__notch" />
-        <div className="hero-device__screen">
-          <div className="hero-device__top"><span>{content.name}</span><span>•••</span></div>
-          <div className="hero-device__icon">{content.icon}</div>
-          <div className="hero-device__caption">{content.caption}</div>
-          <div className="hero-device__art">{content.art}</div>
-          <div className="hero-device__dots"><i /><i /><i /></div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function ProductCard({ product, index }: { product: Product; index: number }) {
   const tags = product.id === "rolligo"
     ? ["Android", "iOS"]
@@ -265,9 +242,7 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
             <span>Подробнее <ArrowUpRight size={13} /></span>
           </div>
         </div>
-        <div className="product-card__art">
-          <ProductArtwork cover={product.cover} compact />
-        </div>
+        <div className={"product-card__art product-card__art--" + product.cover} aria-hidden="true" />
       </Link>
     </article>
   );
@@ -307,12 +282,12 @@ function HomePage({ search, setSearch }: { search: string; setSearch: (value: st
               <Link className="button button--secondary" to="/#how-it-works"><span className="play-mark">▶</span> Как это работает</Link>
             </div>
           </div>
-          <div className="hero__showcase" aria-label="Примеры готовых цифровых продуктов">
-            <div className="hero__light hero__light--left" />
-            <div className="hero__light hero__light--right" />
-            <HeroDevice variant="flower" />
-            <HeroDevice variant="food" />
-            <HeroDevice variant="site" />
+          <div className="hero__showcase">
+            <img
+              className="hero-showcase-image"
+              src="/trade_market/media/hero-devices.webp"
+              alt="Готовые приложения для доставки цветов и еды, а также сайт для бизнеса"
+            />
           </div>
         </div>
       </section>
